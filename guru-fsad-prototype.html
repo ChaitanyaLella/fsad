@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FSAD-PS25 – Online Assignment Submission & Grading System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ---------- GLOBAL ---------- */
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f4f6;
+      color: #111827;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      color: #e5e7eb;
+      padding: 14px 18px;
+      border-bottom: 3px solid #2563eb;
+    }
+
+    .nav-bar {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .logo-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo-sub {
+      font-size: 0.82rem;
+      max-width: 640px;
+      color: #cbd5f5;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #60a5fa;
+      background: rgba(15, 23, 42, 0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+    }
+
+    /* ---------- MAIN LAYOUT ---------- */
+    .container {
+      max-width: 1120px;
+      margin: 1.25rem auto 1.5rem;
+      padding: 0 1rem;
+    }
+
+    .tabs {
+      display: inline-flex;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      padding: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: #4b5563;
+    }
+
+    .tab-btn.active {
+      background: #1d4ed8;
+      color: #f9fafb;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.6);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 16px 16px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e5e7eb;
+    }
+
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1f2937;
+    }
+
+    .card p.desc {
+      margin: 0 0 10px;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin: 6px 0 6px;
+    }
+
+    /* ---------- FORM ELEMENTS ---------- */
+    label {
+      display: block;
+      font-size: 0.78rem;
+      margin-bottom: 2px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      outline: none;
+      background: #f9fafb;
+      resize: vertical;
+      min-height: 34px;
+    }
+
+    textarea {
+      min-height: 60px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.3);
+      background: #ffffff;
+    }
+
+    .inline-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .inline-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hint {
+      font-size: 0.72rem;
+      color: #9ca3af;
+      margin-top: -2px;
+      margin-bottom: 6px;
+    }
+
+    button.primary {
+      border-radius: 999px;
+      padding: 7px 16px;
+      border: none;
+      background: #2563eb;
+      color: #f9fafb;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    button.primary:hover {
+      background: #1d4ed8;
+    }
+
+    button.primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+    }
+
+    /* ---------- LISTS / TAGS ---------- */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .list {
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+    }
+
+    .list-empty {
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .item {
+      padding: 6px 6px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .item-title {
+      font-weight: 600;
+      color: #111827;
+      font-size: 0.85rem;
+      margin-bottom: 2px;
+    }
+
+    .item-meta {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .badge-status {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #e5f3ff;
+      color: #1d4ed8;
+      margin-top: 2px;
+    }
+
+    .badge-status.grade {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #6b7280;
+      padding: 10px 12px 16px;
+      border-top: 1px solid #e5e7eb;
+      background: #f9fafb;
+    }
+
+    .footer-main {
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .footer-meta {
+      margin-top: 3px;
+    }
+
+    .footer-meta small {
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="nav-bar">
+      <div class="logo-block">
+        <div class="logo-title">FSAD-PS25 • Online Assignment System</div>
+        <div class="logo-sub">
+          Web prototype where students submit assignments digitally and teachers review, grade and share feedback.
+        </div>
+      </div>
+      <span class="pill">Prototype • Teacher & Student views</span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <!-- ROLE SWITCH -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-teacher" onclick="switchRole('teacher')">Admin / Teacher</button>
+      <button class="tab-btn" id="tab-student" onclick="switchRole('student')">User / Student</button>
+    </div>
+
+    <div class="layout">
+      <!-- LEFT: FORMS -->
+      <section class="card" id="teacher-panel">
+        <h2>Teacher Workspace</h2>
+        <p class="desc">
+          Upload assignments, then grade student submissions and add feedback. This simulates the admin side of the platform.
+        </p>
+
+        <p class="section-label">Create assignment</p>
+
+        <label for="t-title">Title</label>
+        <input type="text" id="t-title" placeholder="e.g. DBMS Unit 2 Assignment" />
+
+        <label for="t-desc">Short instructions</label>
+        <textarea id="t-desc" placeholder="Describe what students need to submit."></textarea>
+
+        <div class="inline-row">
+          <div>
+            <label for="t-due">Due date</label>
+            <input type="date" id="t-due" />
+          </div>
+          <div>
+            <label for="t-max">Max marks</label>
+            <input type="number" id="t-max" placeholder="e.g. 20" />
+          </div>
+        </div>
+
+        <p class="hint">In a full system this data would be stored in a database; here it is simulated in memory for demonstration.</p>
+        <button class="primary" onclick="createAssignment()">Publish Assignment</button>
+
+        <hr style="margin: 14px 0; border: none; border-top: 1px solid #e5e7eb;" />
+
+        <p class="section-label">Grade a submission</p>
+
+        <label for="g-submission">Select submission</label>
+        <select id="g-submission">
+          <option value="">No submissions available</option>
+        </select>
+
+        <div class="inline-row">
+          <div>
+            <label for="g-marks">Marks awarded</label>
+            <input type="number" id="g-marks" placeholder="e.g. 18" />
+          </div>
+          <div>
+            <label for="g-status">Status</label>
+            <select id="g-status">
+              <option value="Graded">Graded</option>
+              <option value="Needs Resubmission">Needs Resubmission</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="g-feedback">Feedback</label>
+        <textarea id="g-feedback" placeholder="Specific comments for the student."></textarea>
+
+        <button class="primary" onclick="gradeSubmission()">Save Grade & Feedback</button>
+      </section>
+
+      <section class="card" id="student-panel" style="display:none;">
+        <h2>Student Workspace</h2>
+        <p class="desc">
+          Students can view published assignments, upload their work and track grades and feedback from teachers.
+        </p>
+
+        <p class="section-label">Submit assignment</p>
+
+        <label for="s-name">Student name</label>
+        <input type="text" id="s-name" placeholder="e.g. Roopika" />
+
+        <label for="s-assignment">Choose assignment</label>
+        <select id="s-assignment">
+          <option value="">No assignments published yet</option>
+        </select>
+
+        <label for="s-link">Submission link / description</label>
+        <textarea id="s-link" placeholder="Paste file link, text answer or brief description of your submission."></textarea>
+
+        <p class="hint">
+          In an actual system, students would upload PDF / DOC files. This prototype focuses on the interaction flow.
+        </p>
+
+        <button class="primary" onclick="submitAssignment()">Submit Work</button>
+      </section>
+
+      <!-- RIGHT: OVERVIEW PANELS -->
+      <section class="card">
+        <h2>Live Overview</h2>
+        <p class="desc">
+          These panels represent how information could be summarized for both roles in the web app.
+        </p>
+
+        <div class="tag-row">
+          <span class="tag">Admin: manage assignments & grading</span>
+          <span class="tag">User: submit, view grades & feedback</span>
+        </div>
+
+        <p class="section-label">Published assignments</p>
+        <div id="assignmentList" class="list">
+          <div class="list-empty">No assignments yet. Create one from the Teacher Workspace.</div>
+        </div>
+
+        <p class="section-label">Submissions & grading status</p>
+        <div id="submissionList" class="list">
+          <div class="list-empty">No submissions yet. Students can submit from the Student Workspace.</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-main">Developed by</div>
+    <div class="footer-meta">
+      Roopika – 2400031826 • Sri Hasini – 2400031633 • Sahaana – 2400031353
+    </div>
+    <div class="footer-meta">
+      Academic prototype for FSAD-PS25: Create an online assignment submission and grading system. <br />
+      <small>All data is simulated on the client side for demonstration only.</small>
+    </div>
+  </footer>
+
+  <!-- SCRIPT / LOGIC -->
+  <script>
+    // In-memory data (for prototype only)
+    let assignments = [];      // {id, title, desc, due, max}
+    let submissions = [];      // {id, assignmentId, studentName, link, marks, status, feedback}
+
+    function switchRole(role) {
+      const tBtn = document.getElementById("tab-teacher");
+      const sBtn = document.getElementById("tab-student");
+      const tPanel = document.getElementById("teacher-panel");
+      const sPanel = document.getElementById("student-panel");
+
+      if (role === "teacher") {
+        tBtn.classList.add("active");
+        sBtn.classList.remove("active");
+        tPanel.style.display = "block";
+        sPanel.style.display = "none";
+      } else {
+        sBtn.classList.add("active");
+        tBtn.classList.remove("active");
+        tPanel.style.display = "none";
+        sPanel.style.display = "block";
+      }
+    }
+
+    function createAssignment() {
+      const title = document.getElementById("t-title").value.trim();
+      const desc = document.getElementById("t-desc").value.trim();
+      const due = document.getElementById("t-due").value;
+      const max = document.getElementById("t-max").value;
+
+      if (!title || !due || !max) {
+        alert("Please fill in title, due date and max marks.");
+        return;
+      }
+
+      const id = Date.now().toString();
+      assignments.push({ id, title, desc, due, max });
+
+      document.getElementById("t-title").value = "";
+      document.getElementById("t-desc").value = "";
+      document.getElementById("t-due").value = "";
+      document.getElementById("t-max").value = "";
+
+      renderAssignments();
+      renderStudentAssignmentOptions();
+      alert("Assignment published for students.");
+    }
+
+    function submitAssignment() {
+      const name = document.getElementById("s-name").value.trim();
+      const assignmentId = document.getElementById("s-assignment").value;
+      const link = document.getElementById("s-link").value.trim();
+
+      if (!name || !assignmentId || !link) {
+        alert("Please enter your name, choose an assignment and add submission details.");
+        return;
+      }
+
+      const id = Date.now().toString();
+      submissions.push({
+        id,
+        assignmentId,
+        studentName: name,
+        link,
+        marks: null,
+        status: "Submitted",
+        feedback: ""
+      });
+
+      document.getElementById("s-link").value = "";
+
+      renderSubmissions();
+      renderTeacherSubmissionOptions();
+      alert("Submission recorded for prototype.");
+    }
+
+    function gradeSubmission() {
+      const subId = document.getElementById("g-submission").value;
+      if (!subId) {
+        alert("Please choose a submission to grade.");
+        return;
+      }
+
+      const marksVal = document.getElementById("g-marks").value;
+      const status = document.getElementById("g-status").value;
+      const feedback = document.getElementById("g-feedback").value.trim();
+
+      if (!marksVal) {
+        alert("Please enter marks.");
+        return;
+      }
+
+      const sub = submissions.find(s => s.id === subId);
+      if (!sub) return;
+
+      sub.marks = parseInt(marksVal, 10);
+      sub.status = status;
+      sub.feedback = feedback || "Feedback not provided.";
+
+      // reset grading form (but keep options)
+      document.getElementById("g-marks").value = "";
+      document.getElementById("g-feedback").value = "";
+
+      renderSubmissions();
+      alert("Grade and feedback saved for this submission.");
+    }
+
+    function renderAssignments() {
+      const container = document.getElementById("assignmentList");
+      container.innerHTML = "";
+
+      if (assignments.length === 0) {
+        container.innerHTML = '<div class="list-empty">No assignments yet. Create one from the Teacher Workspace.</div>';
+        return;
+      }
+
+      assignments.forEach(a => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <div class="item-title">${a.title}</div>
+          <div class="item-meta">
+            Due: ${a.due || "Not set"} • Max: ${a.max} marks
+          </div>
+          ${a.desc ? `<div class="item-meta">${a.desc}</div>` : ""}
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderSubmissions() {
+      const container = document.getElementById("submissionList");
+      container.innerHTML = "";
+
+      if (submissions.length === 0) {
+        container.innerHTML = '<div class="list-empty">No submissions yet. Students can submit from the Student Workspace.</div>';
+        return;
+      }
+
+      submissions.forEach(s => {
+        const assignment = assignments.find(a => a.id === s.assignmentId);
+        const title = assignment ? assignment.title : "Unknown assignment";
+
+        const div = document.createElement("div");
+        div.className = "item";
+
+        let gradeText = "Not graded yet";
+        let statusClass = "badge-status";
+        if (s.marks !== null) {
+          gradeText = `${s.marks} marks • ${s.status}`;
+          statusClass += " grade";
+        }
+
+        div.innerHTML = `
+          <div class="item-title">${title}</div>
+          <div class="item-meta">
+            Student: ${s.studentName} • Submission: ${s.link}
+          </div>
+          <div class="${statusClass}">${gradeText}</div>
+          ${s.feedback ? `<div class="item-meta">Feedback: ${s.feedback}</div>` : ""}
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderStudentAssignmentOptions() {
+      const select = document.getElementById("s-assignment");
+      select.innerHTML = "";
+
+      if (assignments.length === 0) {
+        select.innerHTML = '<option value="">No assignments published yet</option>';
+        return;
+      }
+
+      select.innerHTML = '<option value="">Select an assignment</option>';
+      assignments.forEach(a => {
+        const opt = document.createElement("option");
+        opt.value = a.id;
+        opt.textContent = `${a.title} (Due: ${a.due || "N/A"})`;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderTeacherSubmissionOptions() {
+      const select = document.getElementById("g-submission");
+      select.innerHTML = "";
+
+      if (submissions.length === 0) {
+        select.innerHTML = '<option value="">No submissions available</option>';
+        return;
+      }
+
+      select.innerHTML = '<option value="">Choose a submission</option>';
+      submissions.forEach(s => {
+        const assignment = assignments.find(a => a.id === s.assignmentId);
+        const title = assignment ? assignment.title : "Unknown";
+        const opt = document.createElement("option");
+        opt.value = s.id;
+        opt.textContent = `${s.studentName} • ${title}`;
+        select.appendChild(opt);
+      });
+    }
+
+    // Initial render
+    renderAssignments();
+    renderSubmissions();
+    renderStudentAssignmentOptions();
+    renderTeacherSubmissionOptions();
+  </script>
+</body>
+</html>
